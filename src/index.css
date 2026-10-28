@@ -32,6 +32,20 @@
   --border-color: rgba(37, 99, 235, 0.2);
 }
 
+[data-theme='signal'] {
+  /* K-9 Signal Theme: Black/Orange/Cyan */
+  --bg-primary: #100a06;
+  --bg-secondary: #1a1009;
+  --text-main: #fff7ed;
+  --text-muted: #c9ad99;
+  --color-brand: #ff7a00;
+  --color-brand-glow: rgba(255, 122, 0, 0.45);
+  --color-accent: #00d4ff;
+  --nav-bg: rgba(16, 10, 6, 0.88);
+  --card-bg: rgba(35, 19, 9, 0.72);
+  --border-color: rgba(255, 122, 0, 0.25);
+}
+
 html, body {
   scroll-behavior: smooth;
   background-color: var(--bg-primary);
@@ -85,4 +99,18 @@ html, body {
 
 .theme-bg-accent {
   background-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

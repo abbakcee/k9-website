@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
+import { ProjectFinder } from './ProjectFinder';
 
 export function Hero() {
+  const [isFinderOpen, setIsFinderOpen] = useState(false);
+
   return (
     <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       {/* Abstract Tech Background */}
@@ -70,11 +73,17 @@ export function Hero() {
           <div className="absolute w-[280px] h-[280px] md:w-[400px] md:h-[400px] lg:w-[500px] lg:h-[500px] rounded-full border border-dashed theme-border animate-[spin_60s_linear_infinite]" />
           <div className="absolute w-[240px] h-[240px] md:w-[350px] md:h-[350px] lg:w-[420px] lg:h-[420px] rounded-full border theme-border opacity-50" />
           
-          <div className="relative z-10 w-full max-w-[260px] md:max-w-[380px] lg:max-w-[480px] aspect-[4/5] flex items-center justify-center">
+          <button
+            type="button"
+            onClick={() => setIsFinderOpen(true)}
+            className="group relative z-10 flex aspect-[4/5] w-full max-w-[260px] cursor-pointer items-center justify-center rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] md:max-w-[380px] lg:max-w-[480px]"
+            aria-label="Tap the K-9 mascot to open the Smart Project Finder"
+            aria-haspopup="dialog"
+          >
             <img 
               src="/mascot.png" 
               alt="K-9 Robotic Mascot" 
-              className="w-full h-full object-contain drop-shadow-[0_0_25px_var(--color-brand-glow)] z-10 scale-110 md:scale-125"
+              className="z-10 h-full w-full scale-110 object-contain drop-shadow-[0_0_25px_var(--color-brand-glow)] transition-transform duration-300 group-hover:scale-[1.14] md:scale-125 md:group-hover:scale-[1.29]"
               onError={(e) => {
                 // Fallback rendering if user hasn't uploaded mascot.png
                 e.currentTarget.style.display = 'none';
@@ -87,9 +96,18 @@ export function Hero() {
               <span className="theme-text-brand mb-2 text-sm font-bold">Upload Mascot Image</span>
               <p className="text-xs theme-text-muted">Place extracted robot dog as <code>public/mascot.png</code></p>
             </div>
-          </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsFinderOpen(true)}
+            className="absolute bottom-3 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#00a8ff]/30 bg-[#040813]/75 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#74d3ff] backdrop-blur-md transition hover:border-[#74d3ff] hover:bg-[#071426] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#74d3ff] sm:bottom-6"
+          >
+            Tap the dog · Find your project
+          </button>
         </motion.div>
       </div>
+
+      <ProjectFinder isOpen={isFinderOpen} onClose={() => setIsFinderOpen(false)} />
     </section>
   );
 }

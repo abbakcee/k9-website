@@ -1,30 +1,55 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface NavbarProps {
-  toggleTheme: () => void;
+  cycleTheme: () => void;
+  onSignalScan: () => void;
+  themeName: string;
 }
 
-export function Navbar({ toggleTheme }: NavbarProps) {
+const navLinks = [
+  { name: 'Home', href: '#home' },
+  { name: 'Services', href: '#services' },
+  { name: 'Process', href: '#process' },
+  { name: 'Portfolio', href: '#portfolio' },
+  { name: 'Testimonials', href: '#testimonials' },
+  { name: 'Contact', href: '#contact' },
+];
+
+export function Navbar({ cycleTheme, onSignalScan, themeName }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const holdTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const cancelHold = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+  };
+
+  const startHold = () => {
+    cancelHold();
+    holdTimerRef.current = window.setTimeout(() => {
+      onSignalScan();
+      holdTimerRef.current = null;
+    }, 650);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
+    };
+  }, []);
 
   return (
     <header 
@@ -36,20 +61,32 @@ export function Navbar({ toggleTheme }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo / Brand */}
-          <div 
-            className="flex items-center cursor-pointer select-none group"
-            onDoubleClick={toggleTheme}
-            title="Double tap to change theme"
+          <button
+            type="button"
+            className="group flex select-none items-center rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
+            onDoubleClick={cycleTheme}
+            onPointerDown={startHold}
+            onPointerUp={cancelHold}
+            onPointerLeave={cancelHold}
+            onPointerCancel={cancelHold}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter') return;
+              event.preventDefault();
+              if (event.shiftKey) onSignalScan();
+              else cycleTheme();
+            }}
+            title="Double tap to change theme · Hold to scan"
+            aria-label={`K-9 logo. Current theme: ${themeName}. Double tap to change theme or press and hold to activate signal scan.`}
           >
             <div className="flex items-center space-x-2">
               <span className="text-3xl font-bold tracking-tight theme-text">
                 K<span className="theme-text-brand">-</span>9
               </span>
-              <span className="text-xs uppercase tracking-widest theme-text-muted mt-2 hidden sm:block opacity-0 group-hover:opacity-100 transition-opacity">
-                Smarter Business
+              <span className="mt-2 hidden text-xs uppercase tracking-widest opacity-0 transition-opacity theme-text-muted group-hover:opacity-100 sm:block">
+                Double-tap · Hold to scan
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
@@ -73,8 +110,10 @@ export function Navbar({ toggleTheme }: NavbarProps) {
           {/* Mobile Menu Button */}
           <div className="md:hidden">
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
               className="p-2 rounded-md theme-text-muted hover:theme-text focus:outline-none"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
