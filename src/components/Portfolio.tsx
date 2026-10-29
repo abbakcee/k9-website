@@ -21,12 +21,15 @@ type Project = {
   featured?: boolean;
   status?: string;
   liveUrl?: string;
+  liveLabel?: string;
 };
 
 const projects: Project[] = [
   {
     title: 'Hillside Website',
     category: 'Web Development',
+    liveUrl: 'https://hillside-residence.abdulkachallah.chatgpt.site',
+    liveLabel: 'Explore the live website',
     description:
       'A cinematic digital experience for a luxury hillside residence, pairing immersive architectural imagery with a refined, editorial layout.',
     achievement:
@@ -45,6 +48,8 @@ const projects: Project[] = [
   {
     title: 'K-9 Intelligence',
     category: 'AI Integration',
+    liveUrl: 'https://k-9-studio.vercel.app',
+    liveLabel: 'View live application',
     description:
       'An AI-powered workspace that brings intelligent tools, lead tracking and everyday business workflows into one focused web application.',
     achievement:
@@ -63,6 +68,8 @@ const projects: Project[] = [
   {
     title: 'P-Fitness Website',
     category: 'Web Development',
+    liveUrl: 'https://pfitness-phi.vercel.app',
+    liveLabel: 'View live website',
     description:
       'A bold fitness website designed to motivate action, communicate services quickly and give the brand a confident digital presence.',
     achievement:
@@ -98,18 +105,19 @@ const projects: Project[] = [
   },
   {
     title: 'Order & Crumb',
-    category: 'Business Web App',
-    status: 'Live Beta',
+    category: 'Business Operations Concept',
+    status: 'Live Beta Concept',
     featured: true,
     liveUrl: 'https://order-and-crumb.vercel.app/?try=1',
+    liveLabel: 'Explore the live concept',
     description:
-      'A calm order-management workspace for independent bakers who receive customer requests through WhatsApp or Instagram and need one place to organise the details.',
+      'A flexible order-management concept for small businesses that receive customer requests through WhatsApp or Instagram. The current beta uses a bakery workspace to demonstrate how the wider system can work.',
     achievement:
-      'K-9 designed and built a guided beta that turns pasted customer conversations into reviewable order drafts, then helps the owner track requirements, deposits, balances and fulfilment from confirmation through delivery.',
+      'K-9 chose bakery ordering as a focused real-world use case, then designed a reusable workflow that turns pasted customer conversations into reviewable order drafts and tracks requirements, deposits, balances and fulfilment from confirmation through delivery.',
     outcomes: [
-      'Customer requests, delivery promises and order status kept in one workspace',
-      'Manual deposit and balance records made easy to review at a glance',
-      'No-signup practice mode created for safe, useful feedback from real bakers',
+      'A reusable workflow for organising social-media and messaging orders',
+      'Customer requests, payment records and fulfilment status kept in one workspace',
+      'A no-signup bakery demonstration created to test the broader business concept safely',
     ],
     images: [
       {
@@ -492,7 +500,7 @@ export function Portfolio() {
                         rel="noopener noreferrer"
                         className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-[#00a8ff] px-6 py-3.5 font-semibold text-white shadow-[0_0_22px_rgba(0,168,255,0.35)] transition hover:-translate-y-0.5 hover:bg-[#079be8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#74d3ff]"
                       >
-                        Try the live beta
+                        {activeProject.liveLabel ?? 'View live project'}
                         <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
                     )}
