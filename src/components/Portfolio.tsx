@@ -167,6 +167,36 @@ const advertVideos = [
     video: '/portfolio/ai-adverts/ai-sneaker-craft.mp4',
     poster: '/portfolio/ai-adverts/ai-sneaker-craft.webp',
   },
+  {
+    title: 'Escape Lagos',
+    label: 'AI Competition Project',
+    description:
+      'A high-energy, game-inspired action trailer set across Lagos—following an operative from an aerial cargo drop and parachute landing into rain-slicked city streets.',
+    achievement:
+      'Created for an AI creative competition, this piece combines custom HUD motion graphics, cinematic pacing and location-driven storytelling—showcasing how K-9 can craft bold, high-impact brand advertisements and promotional campaigns.',
+    video: '/portfolio/ai-adverts/escape-lagos.mp4',
+    poster: '/portfolio/ai-adverts/escape-lagos.webp',
+  },
+  {
+    title: 'Another Hustle Begins',
+    label: 'AI Competition Project',
+    description:
+      'A 3D animated short story following a tired café worker whose evening turns around when client website requests arrive on her phone, sparking a late-night build session.',
+    achievement:
+      'Produced as an AI competition entry, this film pairs expressive 3D character animation with relatable narrative pacing—demonstrating K-9\'s ability to produce engaging product commercials and character-led brand storytelling.',
+    video: '/portfolio/ai-adverts/another-hustle-begins.mp4',
+    poster: '/portfolio/ai-adverts/another-hustle-begins.webp',
+  },
+  {
+    title: 'Reichman University',
+    label: 'AI Competition Project',
+    description:
+      'A narrative-driven campus film tracing a student\'s journey from first-day anticipation and collaborative studio sessions to graduation day.',
+    achievement:
+      'Developed for an AI video competition, the piece blends natural lighting, emotional continuity and cohesive brand framing—illustrating how K-9 builds authentic promotional videos and AI-generated marketing campaigns for organizations.',
+    video: '/portfolio/ai-adverts/reichman-university.mp4',
+    poster: '/portfolio/ai-adverts/reichman-university.webp',
+  },
 ];
 
 export function Portfolio() {
