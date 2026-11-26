@@ -42,8 +42,12 @@ export function Hero() {
             <span className="block theme-text-accent">REAL GROWTH.</span>
           </h1>
           
-          <p className="text-lg md:text-xl theme-text-muted max-w-2xl mb-8 leading-relaxed">
-            K-9 is a digital solutions business built to help small and growing businesses attract more customers, save time, and operate smarter. We combine modern websites, AI automation, and powerful branding to <span className="theme-text-brand font-medium">solve real business problems with results that matter.</span>
+          <p className="text-lg md:text-xl theme-text-muted max-w-2xl mb-4 leading-relaxed">
+            K-9 Tech is the digital solutions division of K-9, built to help small and growing businesses attract more customers, save time, and operate smarter. We combine modern websites, digital growth, AI ads, and automation to <span className="theme-text-brand font-medium">solve real business problems with results that matter.</span>
+          </p>
+
+          <p className="text-base md:text-lg theme-text-muted max-w-2xl mb-8 leading-relaxed">
+            <span className="theme-text font-semibold">K-9</span> is the AI creator behind the studio—producing cinematic AI videos, competition films, and visual storytelling.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
