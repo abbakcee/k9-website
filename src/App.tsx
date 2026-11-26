@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { MascotShowcase } from './components/MascotShowcase';
 import { Services } from './components/Services';
 import { Process } from './components/Process';
 import { Portfolio } from './components/Portfolio';
@@ -56,6 +57,7 @@ export default function App() {
       />
       <main>
         <Hero />
+        <MascotShowcase />
         <Services />
         <Process />
         <Portfolio />
